@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KUMPU-JUKU CHRISTMAS — 薫風塾 アドベントカレンダー 2026</title>
-  <meta name="description" content="12月1日から25日まで、毎日ひとつずつ扉を開けて言葉と学びの贈り物を。薫風塾のクリスマス・アドベントカレンダー。">
-  
+  <title>薫風塾 クリスマス・アドベントカレンダー 2026</title>
+  <meta name="description" content="日々の学びに寄り添う25の言葉の贈り物。薫風塾のクリスマス・アドベントカレンダー2026。">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Shippori Mincho, Cinzel, Noto Sans JP -->
+
+  <!-- Google Fonts: Shippori Mincho, Noto Serif JP, Cinzel, Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -20,31 +20,31 @@
         extend: {
           colors: {
             evergreen: {
-              950: '#0a1914',
-              900: '#10261f',
-              800: '#18382e',
-              700: '#234d40',
+              950: '#0e221b',
+              900: '#163329',
+              800: '#1f4538',
+              700: '#2b5c4b',
             },
             parchment: {
-              50: '#fdfbf7',
-              100: '#f7f2e7',
-              200: '#ede3cf',
-              300: '#dfd0b2',
+              50: '#fdfbf6',
+              100: '#f7f1e3',
+              200: '#ede2cb',
+              300: '#decba6',
             },
             crimson: {
-              600: '#a62626',
-              700: '#8a1c1c',
-              800: '#6e1414',
+              600: '#a82828',
+              700: '#8b1e1e',
+              800: '#6e1515',
             },
             gold: {
-              300: '#f3d999',
-              400: '#e5be67',
-              500: '#c99b3b',
-              600: '#a37822',
+              300: '#f2d896',
+              400: '#e2bd66',
+              500: '#c59838',
+              600: '#9e741f',
             }
           },
           fontFamily: {
-            mincho: ['"Shippori Mincho"', 'serif'],
+            mincho: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
             cinzel: ['"Cinzel"', 'serif'],
             sans: ['"Noto Sans JP"', 'sans-serif'],
           }
@@ -54,9 +54,14 @@
   </script>
 
   <style>
+    /* 温かみのある羊皮紙・アイボリー基調の背景 */
     body {
-      background-color: #0a1914;
-      color: #fdfbf7;
+      background-color: #f7f1e3;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 253, 248, 0.9) 0%, rgba(247, 241, 227, 0.6) 60%, rgba(237, 226, 203, 0.85) 100%),
+        radial-gradient(rgba(197, 152, 56, 0.12) 1px, transparent 0);
+      background-size: 100% 100%, 24px 24px;
+      color: #163329;
       font-family: 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
@@ -73,10 +78,11 @@
       z-index: 0;
     }
 
-    /* アドベント扉カードの質感と立体アニメーション */
+    /* アドベント扉カードの立体感とホバー演出 */
     .door-card {
       perspective: 1000px;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
     }
     .door-card:hover:not(.locked-card) {
       transform: translateY(-4px);
@@ -85,99 +91,108 @@
       transform: scale(0.97);
     }
 
-    /* 羊皮紙風のテクスチャ感 */
-    .parchment-bg {
-      background-color: #fdfbf7;
-      background-image: radial-gradient(rgba(201, 155, 59, 0.08) 1px, transparent 0);
+    /* 羊皮紙モーダル背景 */
+    .parchment-modal {
+      background-color: #fdfbf6;
+      background-image: radial-gradient(rgba(197, 152, 56, 0.1) 1px, transparent 0);
       background-size: 20px 20px;
     }
 
-    /* 落款（済スタンプ）風デザイン */
+    /* 朱色の落款（済スタンプ） */
     .hanko-stamp {
-      border: 2px solid #a62626;
-      color: #a62626;
+      border: 2px solid #a82828;
+      color: #a82828;
       font-family: 'Shippori Mincho', serif;
       font-weight: 700;
-      transform: rotate(-8deg);
-      box-shadow: inset 0 0 0 1px rgba(166, 38, 38, 0.2);
+      transform: rotate(-10deg);
+      box-shadow: inset 0 0 0 1px rgba(168, 40, 40, 0.2);
+      background-color: rgba(253, 251, 246, 0.85);
+    }
+
+    /* 音符ゆらゆらアニメーション（BGM再生中） */
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-3px) rotate(8deg); }
+    }
+    .note-playing {
+      display: inline-block;
+      animation: noteFloat 1.4s ease-in-out infinite;
     }
 
     /* モーダル出現アニメーション */
     @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      0% { opacity: 0; transform: scale(0.94) translateY(12px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-animate {
-      animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: modalPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* キラキラパーティクル */
     @keyframes floatUp {
       0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-40px) scale(0.5); }
+      100% { opacity: 0; transform: translateY(-44px) scale(0.5); }
     }
     .sparkle {
       position: fixed;
       pointer-events: none;
       z-index: 60;
-      animation: floatUp 0.8s ease-out forwards;
+      animation: floatUp 0.85s ease-out forwards;
     }
-
-    /* スクロールバー調整 */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0a1914; }
-    ::-webkit-scrollbar-thumb { background: #234d40; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #c99b3b; }
   </style>
 </head>
-<body class="relative antialiased selection:bg-gold-500 selection:text-evergreen-950">
+<body class="relative antialiased selection:bg-gold-500 selection:text-white">
 
   <!-- 雪の背景エフェクト -->
   <canvas id="snow-canvas"></canvas>
 
   <!-- メインコンテナ -->
-  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-11">
     
     <!-- ヘッダー -->
     <header class="text-center mb-8 sm:mb-10">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-evergreen-800/80 border border-gold-500/40 text-gold-300 text-xs sm:text-sm tracking-widest mb-4 shadow-sm backdrop-blur-sm">
-        <span>❄️ DECEMBER 1 – 25, 2026</span>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-evergreen-900 text-gold-300 border border-gold-500/50 text-xs sm:text-sm tracking-widest mb-4 shadow-sm">
+        <span>❄️ KUMPU-JUKU CHRISTMAS 2026</span>
       </div>
-      
-      <h1 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-wider text-gold-400 drop-shadow-md">
-        KUMPU-JUKU CHRISTMAS
+
+      <h1 class="font-mincho text-2xl sm:text-4xl md:text-[2.6rem] font-bold tracking-wider text-evergreen-950 leading-snug drop-shadow-sm">
+        薫風塾 クリスマス・アドベントカレンダー 2026
       </h1>
-      <p class="font-mincho text-xl sm:text-2xl font-semibold text-parchment-100 mt-2 tracking-widest">
-        薫風塾 アドベントカレンダー 2026
-      </p>
-      <p class="text-sm sm:text-base text-parchment-200/85 mt-3 max-w-xl mx-auto leading-relaxed">
-        12月1日から25日まで、毎日ひとつずつ扉を開けて<br class="sm:hidden">言葉と学びの贈り物を。
+      <p class="font-mincho text-base sm:text-xl font-medium text-crimson-700 mt-2 tracking-widest">
+        日々の学びに寄り添う25の言葉の贈り物
       </p>
 
-      <!-- ステータスバー＆コントロール -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-        <!-- 進捗バッジ -->
-        <div class="flex items-center gap-2.5 bg-evergreen-900/90 border border-gold-500/30 px-4 py-2 rounded-xl shadow-inner">
-          <span class="text-gold-400 text-base">✨</span>
-          <span class="text-xs sm:text-sm text-parchment-200">開封済み:</span>
-          <span id="progress-text" class="font-cinzel font-bold text-gold-300 text-base sm:text-lg">0 / 25</span>
-        </div>
-
-        <!-- サウンド切り替えボタン -->
-        <button id="sound-toggle" type="button" class="flex items-center gap-2 bg-evergreen-900/90 hover:bg-evergreen-800 border border-gold-500/30 px-4 py-2 rounded-xl text-xs sm:text-sm text-parchment-100 transition cursor-pointer shadow-sm" title="扉を開けるときのオルゴール音">
-          <span id="sound-icon">🔔</span>
-          <span id="sound-label">効果音: ON</span>
+      <!-- 2つのオーディオ操作ボタン（横並び・スマホ対応） -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <!-- 1. オルゴールBGM 再生 / 停止ボタン -->
+        <button id="bgm-toggle" type="button" class="inline-flex items-center justify-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-2xl bg-evergreen-900 hover:bg-evergreen-800 active:scale-95 text-parchment-50 border-2 border-gold-500/70 shadow-md transition cursor-pointer text-xs sm:text-sm font-medium min-w-[215px]">
+          <span id="bgm-note-icon" class="text-base">🎵</span>
+          <span id="bgm-label">オルゴールBGM 再生</span>
+          <span id="bgm-track-badge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-gold-500/25 text-gold-300 border border-gold-400/40">きよしこの夜</span>
         </button>
 
-        <!-- 今日の日付表示 -->
-        <div id="today-badge" class="hidden sm:flex items-center gap-2 bg-crimson-800/80 border border-gold-400/30 px-4 py-2 rounded-xl text-xs text-parchment-100">
+        <!-- 2. 効果音 オン / オフボタン -->
+        <button id="sfx-toggle" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl bg-parchment-50 hover:bg-white active:scale-95 text-evergreen-900 border-2 border-evergreen-800/30 shadow-sm transition cursor-pointer text-xs sm:text-sm font-medium">
+          <span id="sfx-icon" class="text-base">🔔</span>
+          <span id="sfx-label">効果音 オン</span>
+        </button>
+      </div>
+
+      <!-- 進捗ステータス＆本日日付 -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-evergreen-800">
+        <div class="inline-flex items-center gap-2 bg-parchment-50/90 border border-parchment-300 px-3.5 py-1.5 rounded-xl shadow-xs">
+          <span class="text-crimson-700">✨</span>
+          <span>開封済み:</span>
+          <span id="progress-text" class="font-cinzel font-bold text-evergreen-950 text-sm sm:text-base">0 / 25</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 bg-parchment-50/90 border border-parchment-300 px-3.5 py-1.5 rounded-xl shadow-xs">
           <span>📅</span>
           <span id="today-date-label">12月1日</span>
         </div>
       </div>
     </header>
 
-    <!-- アドベントカレンダー グリッド -->
+    <!-- アドベントカレンダー 25日グリッド -->
     <main>
       <div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
         <!-- JavaScriptで1〜25の扉を生成 -->
@@ -185,47 +200,47 @@
     </main>
 
     <!-- フッター（プレビューモード・リセット・クレジット） -->
-    <footer class="mt-12 pt-8 border-t border-evergreen-700/60 text-center space-y-5">
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm">
+    <footer class="mt-12 pt-7 border-t border-parchment-300 text-center space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm">
         <!-- プレビューモード切替スイッチ -->
-        <label class="inline-flex items-center gap-3 bg-evergreen-900/80 border border-evergreen-700 px-4 py-2.5 rounded-xl cursor-pointer hover:border-gold-500/50 transition select-none">
+        <label class="inline-flex items-center gap-3 bg-parchment-50 border border-parchment-300 px-4 py-2.5 rounded-xl cursor-pointer hover:border-gold-500 transition select-none shadow-xs">
           <input type="checkbox" id="preview-toggle" class="sr-only peer">
-          <div class="relative w-10 h-5 bg-evergreen-950 rounded-full peer peer-checked:bg-gold-500 transition-colors border border-gold-500/40">
-            <div class="dot absolute top-0.5 left-0.5 bg-parchment-100 w-3.5 h-3.5 rounded-full transition-transform peer-checked:translate-x-5"></div>
+          <div class="relative w-10 h-5 bg-parchment-300 rounded-full peer peer-checked:bg-evergreen-800 transition-colors">
+            <div class="dot absolute top-0.5 left-0.5 bg-white w-4 h-4 rounded-full shadow transition-transform peer-checked:translate-x-5"></div>
           </div>
-          <span class="text-parchment-200">プレビューモード（全日程を開放）</span>
+          <span class="text-evergreen-900 font-medium">プレビューモード（全日程を開放）</span>
         </label>
 
         <!-- リセットボタン -->
-        <button id="reset-btn" type="button" class="px-4 py-2.5 rounded-xl bg-evergreen-900/60 hover:bg-crimson-800/80 border border-evergreen-700 hover:border-crimson-600 text-parchment-300 hover:text-white transition cursor-pointer">
+        <button id="reset-btn" type="button" class="px-4 py-2.5 rounded-xl bg-parchment-50 hover:bg-crimson-700 border border-parchment-300 hover:border-crimson-700 text-evergreen-800 hover:text-white transition cursor-pointer shadow-xs">
           開封履歴をリセット
         </button>
       </div>
 
-      <p class="font-mincho text-xs sm:text-sm text-parchment-300/70 tracking-wider">
+      <p class="font-mincho text-xs sm:text-sm text-evergreen-800/80 tracking-wider">
         © 2026 薫風塾 (KUMPU-JUKU) — 静かな冬の日々に、豊かな言葉の灯りを。
       </p>
     </footer>
   </div>
 
-  <!-- 通知トースト（alert()の代わり） -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
-    <div class="bg-evergreen-900/95 border border-gold-400 text-parchment-50 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm backdrop-blur-md">
-      <span id="toast-icon" class="text-lg">🔒</span>
+  <!-- トースト通知（alert()の代わり） -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4 w-max max-w-[92vw]">
+    <div class="bg-evergreen-950/95 border border-gold-400 text-parchment-50 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm backdrop-blur-md">
+      <span id="toast-icon" class="text-base sm:text-lg">🔒</span>
       <span id="toast-message">この扉はまだお楽しみです</span>
     </div>
   </div>
 
   <!-- 確認ダイアログモーダル（confirm()の代わり） -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-evergreen-900 border border-gold-500/50 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl modal-animate">
-      <div class="text-3xl mb-3">🕯️</div>
-      <h3 class="font-mincho text-lg font-bold text-gold-300 mb-2">開封履歴をリセットしますか？</h3>
-      <p class="text-xs sm:text-sm text-parchment-200/85 mb-6 leading-relaxed">
-        これまでに開けた扉の「済」スタンプと進捗データがすべて初期状態に戻ります。
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-evergreen-950/70 backdrop-blur-xs">
+    <div class="parchment-modal border-2 border-gold-500 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl modal-animate">
+      <div class="text-3xl mb-2">🕯️</div>
+      <h3 class="font-mincho text-lg font-bold text-evergreen-950 mb-2">開封履歴をリセットしますか？</h3>
+      <p class="text-xs sm:text-sm text-evergreen-800 mb-6 leading-relaxed">
+        これまでに押された「済」スタンプと開封記録がすべて初期状態に戻ります。
       </p>
       <div class="flex gap-3 justify-center">
-        <button id="confirm-cancel" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-evergreen-800 hover:bg-evergreen-700 text-parchment-100 text-sm transition cursor-pointer">
+        <button id="confirm-cancel" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-evergreen-950 text-sm font-medium transition cursor-pointer">
           キャンセル
         </button>
         <button id="confirm-ok" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white text-sm font-medium transition cursor-pointer">
@@ -236,61 +251,60 @@
   </div>
 
   <!-- 日替わり贈り物モーダル -->
-  <div id="gift-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
-    <div class="parchment-bg text-evergreen-950 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-gold-500 modal-animate my-auto relative">
+  <div id="gift-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-evergreen-950/75 backdrop-blur-xs overflow-y-auto">
+    <div class="parchment-modal text-evergreen-950 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-gold-500 modal-animate my-auto relative">
       
-      <!-- モーダル上部リボン装飾 -->
-      <div class="bg-gradient-to-r from-evergreen-900 via-evergreen-800 to-evergreen-900 px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+      <!-- モーダル上部バー -->
+      <div class="bg-gradient-to-r from-evergreen-950 via-evergreen-900 to-evergreen-950 px-5 sm:px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
         <div class="flex items-center gap-2.5">
           <span class="font-cinzel text-gold-400 font-bold text-lg sm:text-xl tracking-wider" id="modal-day-label">DECEMBER 1</span>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-crimson-700 text-parchment-50 font-medium" id="modal-category-badge">季節の言葉</span>
         </div>
-        <button id="modal-close-top" type="button" class="w-8 h-8 rounded-full bg-evergreen-950/60 hover:bg-crimson-700 text-parchment-100 flex items-center justify-center transition cursor-pointer" aria-label="閉じる">
+        <button id="modal-close-top" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-crimson-700 text-parchment-50 flex items-center justify-center transition cursor-pointer" aria-label="閉じる">
           ✕
         </button>
       </div>
 
       <!-- モーダル本文 -->
-      <div class="p-6 sm:p-8 space-y-6">
+      <div class="p-5 sm:p-8 space-y-5 sm:space-y-6">
         <!-- アイコン＆タイトル -->
         <div class="text-center">
-          <div id="modal-icon" class="text-5xl sm:text-6xl mb-3 inline-block drop-shadow-sm">🎄</div>
-          <p class="text-xs font-bold tracking-widest text-crimson-700 uppercase mb-1">今日のひとこと・言葉の贈り物</p>
+          <div id="modal-icon" class="text-5xl sm:text-6xl mb-3 inline-block drop-shadow-xs">🎄</div>
+          <p class="text-xs font-bold tracking-widest text-crimson-700 mb-1">今日の言葉の贈り物</p>
           <h2 id="modal-title" class="font-mincho text-2xl sm:text-3xl font-bold text-evergreen-950 leading-snug">
             言葉のタイトル
           </h2>
-          <p id="modal-reading" class="font-mincho text-sm text-evergreen-700 mt-1">よみがな・出典</p>
+          <p id="modal-reading" class="font-mincho text-xs sm:text-sm text-evergreen-700 mt-1.5">よみがな・出典</p>
         </div>
 
         <!-- 解説・引用文ボックス -->
-        <div class="bg-parchment-100/90 border border-parchment-300 rounded-2xl p-4 sm:p-5 shadow-inner">
-          <p id="modal-description" class="font-mincho text-sm sm:text-base text-evergreen-900 leading-relaxed whitespace-pre-line">
+        <div class="bg-white/80 border border-parchment-300 rounded-2xl p-4 sm:p-5 shadow-inner">
+          <p id="modal-description" class="font-mincho text-sm sm:text-base text-evergreen-950 leading-relaxed whitespace-pre-line">
             解説テキストが入ります。
           </p>
         </div>
 
-        <!-- 今日の小さな問い・ひと工夫 -->
+        <!-- 小さな問い・ひとこと -->
         <div class="bg-evergreen-900/5 border-l-4 border-crimson-700 rounded-r-xl p-4">
           <div class="flex items-center gap-2 text-crimson-700 font-bold text-xs sm:text-sm mb-1.5">
             <span>✒️</span>
-            <span>今日の小さな問い・ひと工夫</span>
+            <span>小さな問い・ひとこと</span>
           </div>
-          <p id="modal-prompt" class="text-xs sm:text-sm text-evergreen-900 leading-relaxed font-medium">
-            チャレンジ内容が入ります。
+          <p id="modal-prompt" class="text-xs sm:text-sm text-evergreen-950 leading-relaxed font-medium">
+            問いかけ内容が入ります。
           </p>
         </div>
 
         <!-- アクションボタン（Blueskyシェア＆閉じる） -->
-        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+        <div class="pt-1 flex flex-col sm:flex-row gap-3">
           <a id="bsky-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#0285FF] hover:bg-[#006ce0] text-white font-bold py-3 px-5 rounded-xl shadow-md hover:shadow-lg transition text-sm">
-            <!-- Bluesky 蝶モチーフSVG -->
             <svg class="w-4 h-4 fill-current" viewBox="0 0 568 501" xmlns="http://www.w3.org/2000/svg">
               <path d="M123.121 33.6637C188.241 82.5526 258.281 181.681 284 234.873C309.719 181.681 379.759 82.5526 444.879 33.6637C491.866 -1.61183 568 -28.9064 568 57.9464C568 75.2916 558.055 203.659 552.222 224.501C531.947 296.954 458.067 315.434 392.347 304.249C507.222 323.8 536.444 388.56 473.333 453.32C353.473 576.312 301.061 422.461 287.631 383.039C285.169 375.812 284.017 372.431 284 375.306C283.983 372.431 282.831 375.812 280.369 383.039C266.939 422.461 214.527 576.312 94.6667 453.32C31.5556 388.56 60.7778 323.8 175.653 304.249C109.933 315.434 36.0535 296.954 15.7778 224.501C9.94525 203.659 0 75.2916 0 57.9464C0 -28.9064 76.1345 -1.61183 123.121 33.6637Z"/>
             </svg>
             <span>Blueskyで感想をシェア</span>
           </a>
 
-          <button id="modal-close-bottom" type="button" class="sm:w-28 py-3 px-4 rounded-xl bg-evergreen-800 hover:bg-evergreen-900 text-parchment-50 font-medium text-sm transition cursor-pointer">
+          <button id="modal-close-bottom" type="button" class="sm:w-28 py-3 px-4 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-parchment-50 font-medium text-sm transition cursor-pointer">
             閉じる
           </button>
         </div>
@@ -301,7 +315,7 @@
   <script>
     /**
      * 薫風塾 アドベントカレンダー 2026
-     * 25日分の厳選された「言葉の贈り物」＆「小さな問い」データ
+     * 25日分の言葉の贈り物データ
      */
     const ADVENT_DATA = [
       {
@@ -310,8 +324,8 @@
         category: "師走の始まり",
         title: "師走（しわす）",
         reading: "十二月の異称",
-        description: "一年の締めくくりとなる十二月。「師（お坊さんや先生）も忙しく走り回る月」という説のほか、「年が果てる（年果つ：としはつ）」が変化したという説もあります。\n忙しない季節だからこそ、一呼吸おいて丁寧に日々を味わいたいですね。",
-        prompt: "この12月に「ひとつだけ達成したい小さな目標」を頭の中で思い描いてみましょう。"
+        description: "一年の締めくくりとなる十二月。「師（先生やお坊さん）も忙しく走り回る月」という説のほか、「年が果てる（年果つ：としはつ）」が変化したという説もあります。\n忙しない季節だからこそ、一呼吸おいて丁寧に日々を味わいたいですね。",
+        prompt: "この12月に「ひとつだけ達成したい小さな目標」を思い描いてみましょう。"
       },
       {
         day: 2,
@@ -319,7 +333,7 @@
         category: "文学の言葉",
         title: "「冬来たりなば春遠からじ」",
         reading: "パーシー・ビッシュ・シェリー『西風の賦』",
-        description: "If Winter comes, can Spring be far behind?\n厳しい冬の寒さがやってきたということは、温かい春もすぐそこまで近づいているということ。受験や日々の学びで壁にぶつかったとき、そっと背中を押してくれる名言です。",
+        description: "If Winter comes, can Spring be far behind?\n厳しい冬の寒さがやってきたということは、温かい春もすぐそこまで近づいているということ。日々の学びで壁にぶつかったとき、そっと背中を押してくれる名言です。",
         prompt: "今あなたが頑張っていることは、どんな「春の芽」につながっていますか？"
       },
       {
@@ -488,9 +502,9 @@
         day: 21,
         icon: "🍊",
         category: "季節の節目",
-        title: "一陽来復（いちようらいふく）",
-        reading: "冬至（12月22日頃）を表す言葉",
-        description: "一年で最も昼が短く夜が長い「冬至」を境に、太陽の力が再び強まり、悪いことが続いたあとに幸運へと向かっていくという意味の言葉です。\nゆず湯に入ったり、かぼちゃを食べたりする日本の知恵も素敵ですね。",
+        title: "冬至・一陽来復（いちようらいふく）",
+        reading: "一年で最も昼が短く夜が長い日",
+        description: "冬至を境に太陽の力が再び強まり、悪いことが続いたあとに幸運へと向かっていくことを「一陽来復」と言います。\nゆず湯に入ったり、かぼちゃを食べたりする日本の知恵も素敵ですね。",
         prompt: "寒さに負けないよう、今夜はいつもより少し早く布団に入って体を温めましょう。"
       },
       {
@@ -531,27 +545,257 @@
       }
     ];
 
-    // ローカルストレージキー
+    // ローカルストレージ保存キー
     const STORAGE_KEY_OPENED = 'kumpu_advent_2026_opened';
-    const STORAGE_KEY_SOUND = 'kumpu_advent_2026_sound';
+    const STORAGE_KEY_SFX = 'kumpu_advent_2026_sfx';
 
-    // 状態管理
+    // アプリケーション状態
     let openedDays = new Set();
     let isPreviewMode = false;
-    let isSoundEnabled = true;
-    let audioCtx = null;
+    let isSfxEnabled = true;
 
-    // 現在の日付取得（12月1日〜25日の判定）
+    // Web Audio API オーディオエンジン（オルゴールBGM & 効果音）
+    let audioCtx = null;
+    let isBgmPlaying = false;
+    let bgmTimerId = null;
+    let bgmStepIndex = 0;
+
+    // 音名から周波数(Hz)への変換マップ
+    const NOTE_FREQ = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+      C6: 1046.50, D6: 1174.66
+    };
+
+    /**
+     * オルゴールBGMシーケンス
+     * 1曲目：「きよしこの夜 (Silent Night)」ゆったり3拍子
+     * 2曲目：「おめでとうクリスマス (We Wish You a Merry Christmas)」優しいオルゴール編曲
+     * [メロディ音, 伴奏アルペジオ音, 拍数(1拍=440ms)]
+     */
+    const MUSIC_BOX_SEQUENCE = [
+      // --- きよしこの夜 (Silent Night) ---
+      { track: 'きよしこの夜', m: 'G4', b: 'C4', d: 1.5 },
+      { track: 'きよしこの夜', m: 'A4', b: 'E4', d: 0.5 },
+      { track: 'きよしこの夜', m: 'G4', b: 'G4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'E4', b: 'C4', d: 3.0 },
+
+      { track: 'きよしこの夜', m: 'G4', b: 'C4', d: 1.5 },
+      { track: 'きよしこの夜', m: 'A4', b: 'E4', d: 0.5 },
+      { track: 'きよしこの夜', m: 'G4', b: 'G4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'E4', b: 'C4', d: 3.0 },
+
+      { track: 'きよしこの夜', m: 'D5', b: 'G4', d: 2.0 },
+      { track: 'きよしこの夜', m: 'D5', b: 'B4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'B4', b: 'G4', d: 3.0 },
+
+      { track: 'きよしこの夜', m: 'C5', b: 'C4', d: 2.0 },
+      { track: 'きよしこの夜', m: 'C5', b: 'E4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'G4', b: 'C4', d: 3.0 },
+
+      { track: 'きよしこの夜', m: 'A4', b: 'F4', d: 2.0 },
+      { track: 'きよしこの夜', m: 'A4', b: 'A4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'C5', b: 'F4', d: 1.5 },
+      { track: 'きよしこの夜', m: 'B4', b: 'A4', d: 0.5 },
+      { track: 'きよしこの夜', m: 'A4', b: 'F4', d: 1.0 },
+
+      { track: 'きよしこの夜', m: 'G4', b: 'C4', d: 1.5 },
+      { track: 'きよしこの夜', m: 'A4', b: 'E4', d: 0.5 },
+      { track: 'きよしこの夜', m: 'G4', b: 'G4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'E4', b: 'C4', d: 3.0 },
+
+      { track: 'きよしこの夜', m: 'D5', b: 'G4', d: 2.0 },
+      { track: 'きよしこの夜', m: 'D5', b: 'B4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'F5', b: 'D5', d: 1.5 },
+      { track: 'きよしこの夜', m: 'D5', b: 'B4', d: 0.5 },
+      { track: 'きよしこの夜', m: 'B4', b: 'G4', d: 1.0 },
+
+      { track: 'きよしこの夜', m: 'C5', b: 'C4', d: 3.0 },
+      { track: 'きよしこの夜', m: 'E5', b: 'G4', d: 3.0 },
+
+      { track: 'きよしこの夜', m: 'C5', b: 'C4', d: 1.5 },
+      { track: 'きよしこの夜', m: 'G4', b: 'E4', d: 0.5 },
+      { track: 'きよしこの夜', m: 'E4', b: 'C4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'G4', b: 'G4', d: 1.5 },
+      { track: 'きよしこの夜', m: 'F4', b: 'B4', d: 0.5 },
+      { track: 'きよしこの夜', m: 'D4', b: 'G4', d: 1.0 },
+      { track: 'きよしこの夜', m: 'C4', b: 'C4', d: 3.5 },
+
+      // --- おめでとうクリスマス (We Wish You a Merry Christmas) ---
+      { track: 'おめでとうクリスマス', m: 'G4', b: 'C4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'C5', b: 'E4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'C5', b: 'G4', d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'D5', b: null, d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'C5', b: 'E4', d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'B4', b: null, d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'A4', b: 'F4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'A4', b: 'A4', d: 1.0 },
+
+      { track: 'おめでとうクリスマス', m: 'A4', b: 'F4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'D5', b: 'G4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'D5', b: 'B4', d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'E5', b: null, d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'D5', b: 'G4', d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'C5', b: null, d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'B4', b: 'G4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'G4', b: 'D4', d: 1.0 },
+
+      { track: 'おめでとうクリスマス', m: 'G4', b: 'E4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'E5', b: 'A4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'E5', b: 'C5', d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'F5', b: null, d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'E5', b: 'A4', d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'D5', b: null, d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'C5', b: 'F4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'A4', b: 'C4', d: 1.0 },
+
+      { track: 'おめでとうクリスマス', m: 'G4', b: 'G4', d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'G4', b: null, d: 0.5 },
+      { track: 'おめでとうクリスマス', m: 'A4', b: 'F4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'D5', b: 'G4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'B4', b: 'B4', d: 1.0 },
+      { track: 'おめでとうクリスマス', m: 'C5', b: 'C4', d: 3.5 }
+    ];
+
+    // iOS Safari / Android Chrome 対応の AudioContext 初期化
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    /**
+     * オルゴールの1音（金属櫛歯の澄んだ倍音＋柔らかい減衰）を鳴らす
+     */
+    function triggerMusicBoxPluck(freq, volume = 0.08, decay = 1.6) {
+      if (!freq) return;
+      try {
+        const ctx = ensureAudioContext();
+        const now = ctx.currentTime;
+
+        // 基音（柔らかいサイン波）
+        const oscMain = ctx.createOscillator();
+        const gainMain = ctx.createGain();
+        oscMain.type = 'sine';
+        oscMain.frequency.setValueAtTime(freq, now);
+
+        // オルゴール特有の金属的なきらめき倍音（1オクターブ上＋かすかな三角波）
+        const oscOver = ctx.createOscillator();
+        const gainOver = ctx.createGain();
+        oscOver.type = 'triangle';
+        oscOver.frequency.setValueAtTime(freq * 2, now);
+
+        // 立ち上がりと余韻のエンベロープ
+        gainMain.gain.setValueAtTime(0.0001, now);
+        gainMain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gainMain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+        gainOver.gain.setValueAtTime(0.0001, now);
+        gainOver.gain.linearRampToValueAtTime(volume * 0.22, now + 0.008);
+        gainOver.gain.exponentialRampToValueAtTime(0.0001, now + decay * 0.45);
+
+        oscMain.connect(gainMain);
+        gainMain.connect(ctx.destination);
+
+        oscOver.connect(gainOver);
+        gainOver.connect(ctx.destination);
+
+        oscMain.start(now);
+        oscMain.stop(now + decay + 0.05);
+
+        oscOver.start(now);
+        oscOver.stop(now + decay * 0.5 + 0.05);
+      } catch (e) {
+        console.warn('MusicBox pluck skipped:', e);
+      }
+    }
+
+    // オルゴールBGM ステップ再生ループ
+    function stepMusicBoxBgm() {
+      if (!isBgmPlaying) return;
+
+      const step = MUSIC_BOX_SEQUENCE[bgmStepIndex];
+      const trackBadge = document.getElementById('bgm-track-badge');
+      if (trackBadge && step.track) {
+        trackBadge.textContent = step.track;
+      }
+
+      // メロディ（1オクターブ上げてオルゴールらしい高音域に）
+      if (step.m && NOTE_FREQ[step.m]) {
+        triggerMusicBoxPluck(NOTE_FREQ[step.m] * 2, 0.065, 1.8);
+      }
+      // 伴奏の低音アルペジオ
+      if (step.b && NOTE_FREQ[step.b]) {
+        triggerMusicBoxPluck(NOTE_FREQ[step.b], 0.032, 2.1);
+      }
+
+      bgmStepIndex = (bgmStepIndex + 1) % MUSIC_BOX_SEQUENCE.length;
+      const beatMs = 460; // ゆったりとした心地よいテンポ
+      bgmTimerId = setTimeout(stepMusicBoxBgm, step.d * beatMs);
+    }
+
+    // オルゴールBGM 再生 / 停止 切り替え
+    function toggleMusicBoxBgm() {
+      const btn = document.getElementById('bgm-toggle');
+      const label = document.getElementById('bgm-label');
+      const icon = document.getElementById('bgm-note-icon');
+      const badge = document.getElementById('bgm-track-badge');
+
+      if (!isBgmPlaying) {
+        ensureAudioContext();
+        isBgmPlaying = true;
+        label.textContent = 'オルゴールBGM 停止';
+        icon.classList.add('note-playing');
+        badge.classList.remove('hidden');
+        btn.classList.add('ring-2', 'ring-gold-400');
+        stepMusicBoxBgm();
+        showToast('オルゴールBGMを再生します', '🎵');
+      } else {
+        isBgmPlaying = false;
+        clearTimeout(bgmTimerId);
+        label.textContent = 'オルゴールBGM 再生';
+        icon.classList.remove('note-playing');
+        badge.classList.add('hidden');
+        btn.classList.remove('ring-2', 'ring-gold-400');
+        showToast('オルゴールBGMを停止しました', '🔇');
+      }
+    }
+
+    // 扉を開けるときの効果音チャイム
+    function playDoorOpenChime(isGrandFinale = false) {
+      if (!isSfxEnabled) return;
+      try {
+        ensureAudioContext();
+        const notes = isGrandFinale
+          ? [NOTE_FREQ.C5, NOTE_FREQ.E5, NOTE_FREQ.G5, NOTE_FREQ.B5, NOTE_FREQ.C6, NOTE_FREQ.D6]
+          : [NOTE_FREQ.C5, NOTE_FREQ.E5, NOTE_FREQ.G5, NOTE_FREQ.C6];
+
+        notes.forEach((freq, idx) => {
+          setTimeout(() => {
+            triggerMusicBoxPluck(freq, 0.09, 1.3);
+          }, idx * 85);
+        });
+      } catch (e) {
+        console.warn('SFX playback skipped:', e);
+      }
+    }
+
+    // 日付判定ロジック（2026年12月基準）
     function getUnlockedMaxDay() {
       if (isPreviewMode) return 25;
       const now = new Date();
-      const month = now.getMonth() + 1; // 1-12
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
       const date = now.getDate();
 
-      if (month === 12) {
+      if (year === 2026 && month === 12) {
         return Math.min(date, 25);
-      } else if (month < 12) {
-        // 12月より前の場合は1日目のみ開放（またはテスト用）
+      } else if (year < 2026 || (year === 2026 && month < 12)) {
         return 0;
       } else {
         return 25;
@@ -565,9 +809,9 @@
         if (savedOpened) {
           openedDays = new Set(JSON.parse(savedOpened));
         }
-        const savedSound = localStorage.getItem(STORAGE_KEY_SOUND);
-        if (savedSound !== null) {
-          isSoundEnabled = savedSound === 'true';
+        const savedSfx = localStorage.getItem(STORAGE_KEY_SFX);
+        if (savedSfx !== null) {
+          isSfxEnabled = savedSfx === 'true';
         }
       } catch (e) {
         console.warn('LocalStorage read error:', e);
@@ -578,52 +822,13 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY_OPENED, JSON.stringify([...openedDays]));
-        localStorage.setItem(STORAGE_KEY_SOUND, String(isSoundEnabled));
+        localStorage.setItem(STORAGE_KEY_SFX, String(isSfxEnabled));
       } catch (e) {
         console.warn('LocalStorage write error:', e);
       }
     }
 
-    // Web Audio API による優しいオルゴール風チャイム音
-    function playMusicBoxChime(isGrandFinale = false) {
-      if (!isSoundEnabled) return;
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-
-        const now = audioCtx.currentTime;
-        // きらきら星・オルゴール風の和音アルペジオ (C5, E5, G5, B5, C6)
-        const notes = isGrandFinale 
-          ? [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51] 
-          : [523.25, 659.25, 783.99, 1046.50];
-
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-
-          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.09 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 1.1);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start(now + idx * 0.09);
-          osc.stop(now + idx * 0.09 + 1.15);
-        });
-      } catch (e) {
-        console.warn('Audio playback skipped:', e);
-      }
-    }
-
-    // キラキラエフェクト生成
+    // キラキラパーティクル演出
     function spawnSparkles(x, y) {
       const symbols = ['✨', '❄️', '⭐', '🎄'];
       for (let i = 0; i < 8; i++) {
@@ -635,11 +840,11 @@
         el.style.left = `${x + offsetX}px`;
         el.style.top = `${y + offsetY}px`;
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 850);
+        setTimeout(() => el.remove(), 860);
       }
     }
 
-    // トースト通知表示
+    // トースト通知
     let toastTimer = null;
     function showToast(message, icon = '🔒') {
       const toast = document.getElementById('toast');
@@ -653,7 +858,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2600);
+      }, 2500);
     }
 
     // カレンダーグリッド描画
@@ -670,41 +875,39 @@
         const card = document.createElement('button');
         card.type = 'button';
 
-        // 25日目は特別デザイン（スマホでは3列中の全幅、PCでは強調枠）
-        let baseClasses = 'door-card relative rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-between aspect-square sm:aspect-[4/3] border transition-all cursor-pointer select-none overflow-hidden shadow-lg ';
-        
+        let baseClasses = 'door-card relative rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-between aspect-square sm:aspect-[4/3] border-2 transition-all cursor-pointer select-none overflow-hidden ';
+
         if (isDay25) {
           baseClasses += 'col-span-3 sm:col-span-2 sm:aspect-auto ';
         }
 
         if (!isUnlocked) {
           // 未開放（ロック中）
-          baseClasses += 'locked-card bg-evergreen-900/60 border-evergreen-700/60 text-parchment-300/50 hover:bg-evergreen-900/80';
+          baseClasses += 'locked-card bg-parchment-200/75 border-parchment-300 text-evergreen-800/45 shadow-xs';
         } else if (isOpened) {
-          // 開封済み（温かみのある羊皮紙カード）
+          // 開封済み（羊皮紙カード＋朱色の「済」落款）
           baseClasses += isDay25
-            ? 'bg-gradient-to-br from-parchment-50 via-parchment-100 to-gold-300/40 border-2 border-gold-500 text-evergreen-950 shadow-gold-500/20'
-            : 'bg-parchment-50 border-gold-500/80 text-evergreen-950';
+            ? 'bg-gradient-to-br from-parchment-50 via-white to-gold-300/40 border-gold-500 text-evergreen-950 shadow-md'
+            : 'bg-parchment-50 border-gold-500/85 text-evergreen-950 shadow-sm';
         } else {
-          // 開封可能（まだ開けていないワクワク状態）
+          // 開封可能（深緑・クリムゾン・ゴールドの華やかな扉）
           baseClasses += isDay25
-            ? 'bg-gradient-to-br from-crimson-700 via-crimson-800 to-evergreen-900 border-2 border-gold-400 text-parchment-50 shadow-gold-400/25 ring-2 ring-gold-400/40'
-            : 'bg-gradient-to-b from-evergreen-800 to-evergreen-900 border-gold-500/60 hover:border-gold-400 text-parchment-50 shadow-black/40';
+            ? 'bg-gradient-to-br from-crimson-700 via-crimson-800 to-evergreen-950 border-gold-400 text-parchment-50 shadow-lg ring-2 ring-gold-400/50'
+            : 'bg-gradient-to-b from-evergreen-800 to-evergreen-950 border-gold-500/80 hover:border-gold-400 text-parchment-50 shadow-md';
         }
 
         card.className = baseClasses;
 
-        // カード内部HTML
         if (!isUnlocked) {
           card.innerHTML = `
-            <div class="w-full flex justify-between items-center text-[10px] sm:text-xs text-parchment-300/40">
+            <div class="w-full flex justify-between items-center text-[10px] sm:text-xs opacity-60">
               <span>DEC</span>
               <span>🔒</span>
             </div>
             <div class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">
               ${item.day}
             </div>
-            <div class="text-[10px] sm:text-xs text-parchment-300/50 tracking-wider">
+            <div class="text-[10px] sm:text-xs opacity-70 tracking-wider">
               お楽しみに
             </div>
           `;
@@ -714,29 +917,28 @@
               <span class="font-cinzel text-lg sm:text-xl font-bold text-evergreen-900">${item.day}</span>
               <span class="hanko-stamp text-[10px] sm:text-xs px-1.5 py-0.5 rounded">済</span>
             </div>
-            <div class="text-2xl sm:text-3xl my-0.5 transform transition-transform group-hover:scale-110">
+            <div class="text-2xl sm:text-3xl my-0.5">
               ${item.icon}
             </div>
-            <div class="font-mincho text-[11px] sm:text-xs font-bold text-evergreen-900 truncate w-full text-center">
+            <div class="font-mincho text-[11px] sm:text-xs font-bold text-evergreen-950 truncate w-full text-center">
               ${item.title.replace(/[「」]/g, '')}
             </div>
           `;
         } else {
           card.innerHTML = `
             <div class="w-full flex justify-between items-center">
-              <span class="text-[10px] tracking-widest text-gold-300/80 uppercase">DEC</span>
+              <span class="text-[10px] tracking-widest text-gold-300/90 uppercase">DEC</span>
               <span class="inline-block w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
             </div>
-            <div class="font-cinzel text-3xl sm:text-4xl font-bold text-gold-300 drop-shadow">
+            <div class="font-cinzel text-3xl sm:text-4xl font-bold text-gold-300 drop-shadow-xs">
               ${item.day}
             </div>
-            <div class="text-[10px] sm:text-xs font-medium text-parchment-100/90 bg-black/25 px-2.5 py-0.5 rounded-full border border-gold-400/30">
+            <div class="text-[10px] sm:text-xs font-medium text-parchment-50 bg-white/15 px-2.5 py-0.5 rounded-full border border-gold-400/40">
               ${isDay25 ? '✨ 特別な贈り物 ✨' : '扉を開ける'}
             </div>
           `;
         }
 
-        // クリックイベント
         card.addEventListener('click', (e) => {
           if (!isUnlocked) {
             showToast(`12月${item.day}日の扉は、当日になるまでお楽しみです🎄`, '🔒');
@@ -747,10 +949,13 @@
           if (isFirstTime) {
             openedDays.add(item.day);
             saveState();
-            playMusicBoxChime(isDay25);
+            playDoorOpenChime(isDay25);
             spawnSparkles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
             renderCalendar();
             updateProgress();
+          } else {
+            // 2回目以降に開くときも軽く心地よい音色を鳴らす
+            playDoorOpenChime(false);
           }
           openGiftModal(item);
         });
@@ -764,7 +969,7 @@
       document.getElementById('progress-text').textContent = `${openedDays.size} / 25`;
     }
 
-    // モーダルを開く
+    // 贈り物モーダル表示
     function openGiftModal(item) {
       const modal = document.getElementById('gift-modal');
       document.getElementById('modal-day-label').textContent = `DECEMBER ${item.day}`;
@@ -775,8 +980,8 @@
       document.getElementById('modal-description').textContent = item.description;
       document.getElementById('modal-prompt').textContent = item.prompt;
 
-      // Bluesky シェア用URL生成
-      const shareText = `🎄薫風塾アドベントカレンダー 12月${item.day}日の扉を開けました！\n今日の言葉：${item.title}\n\n#薫風塾 #アドベントカレンダー #クリスマス`;
+      // Blueskyシェアリンク設定
+      const shareText = `🎄薫風塾アドベントカレンダー 12月${item.day}日の扉を開けました！\n今日の言葉：${item.title}\n\n#薫風塾 #アドベントカレンダー`;
       const bskyUrl = `https://bsky.app/intent/compose?text=${encodeURIComponent(shareText)}`;
       document.getElementById('bsky-share-btn').href = bskyUrl;
 
@@ -784,23 +989,23 @@
       modal.classList.add('flex');
     }
 
-    // モーダルを閉じる
+    // 贈り物モーダルを閉じる
     function closeGiftModal() {
       const modal = document.getElementById('gift-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    // サウンドボタンUI更新
-    function updateSoundUI() {
-      const icon = document.getElementById('sound-icon');
-      const label = document.getElementById('sound-label');
-      if (isSoundEnabled) {
+    // 効果音ボタンUI更新
+    function updateSfxUI() {
+      const icon = document.getElementById('sfx-icon');
+      const label = document.getElementById('sfx-label');
+      if (isSfxEnabled) {
         icon.textContent = '🔔';
-        label.textContent = '効果音: ON';
+        label.textContent = '効果音 オン';
       } else {
         icon.textContent = '🔕';
-        label.textContent = '効果音: OFF';
+        label.textContent = '効果音 オフ';
       }
     }
 
@@ -809,28 +1014,23 @@
       const now = new Date();
       const month = now.getMonth() + 1;
       const date = now.getDate();
-      const labelEl = document.getElementById('today-date-label');
-      if (month === 12 && date <= 25) {
-        labelEl.textContent = `本日: 12月${date}日`;
-      } else {
-        labelEl.textContent = `本日: ${month}月${date}日`;
-      }
+      document.getElementById('today-date-label').textContent = `本日: ${month}月${date}日`;
     }
 
-    // 背景の雪アニメーション
+    // 優しい粉雪アニメーション
     function initSnowfall() {
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
       let width = (canvas.width = window.innerWidth);
       let height = (canvas.height = window.innerHeight);
 
-      const flakes = Array.from({ length: 65 }, () => ({
+      const flakes = Array.from({ length: 55 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 2.5 + 0.8,
-        speedY: Math.random() * 0.7 + 0.25,
-        speedX: (Math.random() - 0.5) * 0.4,
-        opacity: Math.random() * 0.5 + 0.25
+        r: Math.random() * 3 + 1.2,
+        speedY: Math.random() * 0.65 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.35,
+        opacity: Math.random() * 0.55 + 0.3
       }));
 
       window.addEventListener('resize', () => {
@@ -843,7 +1043,7 @@
         flakes.forEach((f) => {
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(253, 251, 247, ${f.opacity})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
           ctx.fill();
 
           f.y += f.speedY;
@@ -861,35 +1061,42 @@
       animate();
     }
 
-    // 初期化処理
+    // 初期化
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      updateSoundUI();
+      updateSfxUI();
       updateTodayLabel();
       updateProgress();
       renderCalendar();
       initSnowfall();
 
-      // サウンド切替
-      document.getElementById('sound-toggle').addEventListener('click', () => {
-        isSoundEnabled = !isSoundEnabled;
+      // オルゴールBGM 再生/停止ボタン
+      document.getElementById('bgm-toggle').addEventListener('click', toggleMusicBoxBgm);
+
+      // 効果音 オン/オフボタン
+      document.getElementById('sfx-toggle').addEventListener('click', () => {
+        isSfxEnabled = !isSfxEnabled;
         saveState();
-        updateSoundUI();
-        if (isSoundEnabled) playMusicBoxChime(false);
+        updateSfxUI();
+        if (isSfxEnabled) {
+          playDoorOpenChime(false);
+          showToast('効果音をオンにしました', '🔔');
+        } else {
+          showToast('効果音をオフにしました', '🔕');
+        }
       });
 
       // プレビューモード切替
-      const previewToggle = document.getElementById('preview-toggle');
-      previewToggle.addEventListener('change', (e) => {
+      document.getElementById('preview-toggle').addEventListener('change', (e) => {
         isPreviewMode = e.target.checked;
         renderCalendar();
         showToast(
-          isPreviewMode ? 'プレビューモード：すべての扉を開放しました' : '通常モード：日付に合わせて扉が開放されます',
+          isPreviewMode ? 'プレビューモード：全25日分の扉を開放しました' : '通常モード：日付に合わせて扉が開放されます',
           isPreviewMode ? '🔓' : '📅'
         );
       });
 
-      // モーダル閉じる系イベント
+      // モーダル閉じる操作
       document.getElementById('modal-close-top').addEventListener('click', closeGiftModal);
       document.getElementById('modal-close-bottom').addEventListener('click', closeGiftModal);
       document.getElementById('gift-modal').addEventListener('click', (e) => {
