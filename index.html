@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUMPU-JUKU CHRISTMAS — 薫風塾 アドベントカレンダー 2026</title>
+  <meta name="description" content="12月1日から25日まで、毎日ひとつずつ扉を開けて言葉と学びの贈り物を。薫風塾のクリスマス・アドベントカレンダー。">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Shippori Mincho, Cinzel, Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            evergreen: {
+              950: '#0a1914',
+              900: '#10261f',
+              800: '#18382e',
+              700: '#234d40',
+            },
+            parchment: {
+              50: '#fdfbf7',
+              100: '#f7f2e7',
+              200: '#ede3cf',
+              300: '#dfd0b2',
+            },
+            crimson: {
+              600: '#a62626',
+              700: '#8a1c1c',
+              800: '#6e1414',
+            },
+            gold: {
+              300: '#f3d999',
+              400: '#e5be67',
+              500: '#c99b3b',
+              600: '#a37822',
+            }
+          },
+          fontFamily: {
+            mincho: ['"Shippori Mincho"', 'serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0a1914;
+      color: #fdfbf7;
+      font-family: 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 背景の雪アニメーションキャンバス */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* アドベント扉カードの質感と立体アニメーション */
+    .door-card {
+      perspective: 1000px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .door-card:hover:not(.locked-card) {
+      transform: translateY(-4px);
+    }
+    .door-card:active:not(.locked-card) {
+      transform: scale(0.97);
+    }
+
+    /* 羊皮紙風のテクスチャ感 */
+    .parchment-bg {
+      background-color: #fdfbf7;
+      background-image: radial-gradient(rgba(201, 155, 59, 0.08) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* 落款（済スタンプ）風デザイン */
+    .hanko-stamp {
+      border: 2px solid #a62626;
+      color: #a62626;
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 700;
+      transform: rotate(-8deg);
+      box-shadow: inset 0 0 0 1px rgba(166, 38, 38, 0.2);
+    }
+
+    /* モーダル出現アニメーション */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* キラキラパーティクル */
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-40px) scale(0.5); }
+    }
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUp 0.8s ease-out forwards;
+    }
+
+    /* スクロールバー調整 */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a1914; }
+    ::-webkit-scrollbar-thumb { background: #234d40; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c99b3b; }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-gold-500 selection:text-evergreen-950">
+
+  <!-- 雪の背景エフェクト -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- メインコンテナ -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    
+    <!-- ヘッダー -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-evergreen-800/80 border border-gold-500/40 text-gold-300 text-xs sm:text-sm tracking-widest mb-4 shadow-sm backdrop-blur-sm">
+        <span>❄️ DECEMBER 1 – 25, 2026</span>
+      </div>
+      
+      <h1 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-wider text-gold-400 drop-shadow-md">
+        KUMPU-JUKU CHRISTMAS
+      </h1>
+      <p class="font-mincho text-xl sm:text-2xl font-semibold text-parchment-100 mt-2 tracking-widest">
+        薫風塾 アドベントカレンダー 2026
+      </p>
+      <p class="text-sm sm:text-base text-parchment-200/85 mt-3 max-w-xl mx-auto leading-relaxed">
+        12月1日から25日まで、毎日ひとつずつ扉を開けて<br class="sm:hidden">言葉と学びの贈り物を。
+      </p>
+
+      <!-- ステータスバー＆コントロール -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <!-- 進捗バッジ -->
+        <div class="flex items-center gap-2.5 bg-evergreen-900/90 border border-gold-500/30 px-4 py-2 rounded-xl shadow-inner">
+          <span class="text-gold-400 text-base">✨</span>
+          <span class="text-xs sm:text-sm text-parchment-200">開封済み:</span>
+          <span id="progress-text" class="font-cinzel font-bold text-gold-300 text-base sm:text-lg">0 / 25</span>
+        </div>
+
+        <!-- サウンド切り替えボタン -->
+        <button id="sound-toggle" type="button" class="flex items-center gap-2 bg-evergreen-900/90 hover:bg-evergreen-800 border border-gold-500/30 px-4 py-2 rounded-xl text-xs sm:text-sm text-parchment-100 transition cursor-pointer shadow-sm" title="扉を開けるときのオルゴール音">
+          <span id="sound-icon">🔔</span>
+          <span id="sound-label">効果音: ON</span>
+        </button>
+
+        <!-- 今日の日付表示 -->
+        <div id="today-badge" class="hidden sm:flex items-center gap-2 bg-crimson-800/80 border border-gold-400/30 px-4 py-2 rounded-xl text-xs text-parchment-100">
+          <span>📅</span>
+          <span id="today-date-label">12月1日</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- アドベントカレンダー グリッド -->
+    <main>
+      <div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+        <!-- JavaScriptで1〜25の扉を生成 -->
+      </div>
+    </main>
+
+    <!-- フッター（プレビューモード・リセット・クレジット） -->
+    <footer class="mt-12 pt-8 border-t border-evergreen-700/60 text-center space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm">
+        <!-- プレビューモード切替スイッチ -->
+        <label class="inline-flex items-center gap-3 bg-evergreen-900/80 border border-evergreen-700 px-4 py-2.5 rounded-xl cursor-pointer hover:border-gold-500/50 transition select-none">
+          <input type="checkbox" id="preview-toggle" class="sr-only peer">
+          <div class="relative w-10 h-5 bg-evergreen-950 rounded-full peer peer-checked:bg-gold-500 transition-colors border border-gold-500/40">
+            <div class="dot absolute top-0.5 left-0.5 bg-parchment-100 w-3.5 h-3.5 rounded-full transition-transform peer-checked:translate-x-5"></div>
+          </div>
+          <span class="text-parchment-200">プレビューモード（全日程を開放）</span>
+        </label>
+
+        <!-- リセットボタン -->
+        <button id="reset-btn" type="button" class="px-4 py-2.5 rounded-xl bg-evergreen-900/60 hover:bg-crimson-800/80 border border-evergreen-700 hover:border-crimson-600 text-parchment-300 hover:text-white transition cursor-pointer">
+          開封履歴をリセット
+        </button>
+      </div>
+
+      <p class="font-mincho text-xs sm:text-sm text-parchment-300/70 tracking-wider">
+        © 2026 薫風塾 (KUMPU-JUKU) — 静かな冬の日々に、豊かな言葉の灯りを。
+      </p>
+    </footer>
+  </div>
+
+  <!-- 通知トースト（alert()の代わり） -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div class="bg-evergreen-900/95 border border-gold-400 text-parchment-50 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm backdrop-blur-md">
+      <span id="toast-icon" class="text-lg">🔒</span>
+      <span id="toast-message">この扉はまだお楽しみです</span>
+    </div>
+  </div>
+
+  <!-- 確認ダイアログモーダル（confirm()の代わり） -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-evergreen-900 border border-gold-500/50 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl modal-animate">
+      <div class="text-3xl mb-3">🕯️</div>
+      <h3 class="font-mincho text-lg font-bold text-gold-300 mb-2">開封履歴をリセットしますか？</h3>
+      <p class="text-xs sm:text-sm text-parchment-200/85 mb-6 leading-relaxed">
+        これまでに開けた扉の「済」スタンプと進捗データがすべて初期状態に戻ります。
+      </p>
+      <div class="flex gap-3 justify-center">
+        <button id="confirm-cancel" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-evergreen-800 hover:bg-evergreen-700 text-parchment-100 text-sm transition cursor-pointer">
+          キャンセル
+        </button>
+        <button id="confirm-ok" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white text-sm font-medium transition cursor-pointer">
+          リセットする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 日替わり贈り物モーダル -->
+  <div id="gift-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="parchment-bg text-evergreen-950 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-gold-500 modal-animate my-auto relative">
+      
+      <!-- モーダル上部リボン装飾 -->
+      <div class="bg-gradient-to-r from-evergreen-900 via-evergreen-800 to-evergreen-900 px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+        <div class="flex items-center gap-2.5">
+          <span class="font-cinzel text-gold-400 font-bold text-lg sm:text-xl tracking-wider" id="modal-day-label">DECEMBER 1</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-crimson-700 text-parchment-50 font-medium" id="modal-category-badge">季節の言葉</span>
+        </div>
+        <button id="modal-close-top" type="button" class="w-8 h-8 rounded-full bg-evergreen-950/60 hover:bg-crimson-700 text-parchment-100 flex items-center justify-center transition cursor-pointer" aria-label="閉じる">
+          ✕
+        </button>
+      </div>
+
+      <!-- モーダル本文 -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- アイコン＆タイトル -->
+        <div class="text-center">
+          <div id="modal-icon" class="text-5xl sm:text-6xl mb-3 inline-block drop-shadow-sm">🎄</div>
+          <p class="text-xs font-bold tracking-widest text-crimson-700 uppercase mb-1">今日のひとこと・言葉の贈り物</p>
+          <h2 id="modal-title" class="font-mincho text-2xl sm:text-3xl font-bold text-evergreen-950 leading-snug">
+            言葉のタイトル
+          </h2>
+          <p id="modal-reading" class="font-mincho text-sm text-evergreen-700 mt-1">よみがな・出典</p>
+        </div>
+
+        <!-- 解説・引用文ボックス -->
+        <div class="bg-parchment-100/90 border border-parchment-300 rounded-2xl p-4 sm:p-5 shadow-inner">
+          <p id="modal-description" class="font-mincho text-sm sm:text-base text-evergreen-900 leading-relaxed whitespace-pre-line">
+            解説テキストが入ります。
+          </p>
+        </div>
+
+        <!-- 今日の小さな問い・ひと工夫 -->
+        <div class="bg-evergreen-900/5 border-l-4 border-crimson-700 rounded-r-xl p-4">
+          <div class="flex items-center gap-2 text-crimson-700 font-bold text-xs sm:text-sm mb-1.5">
+            <span>✒️</span>
+            <span>今日の小さな問い・ひと工夫</span>
+          </div>
+          <p id="modal-prompt" class="text-xs sm:text-sm text-evergreen-900 leading-relaxed font-medium">
+            チャレンジ内容が入ります。
+          </p>
+        </div>
+
+        <!-- アクションボタン（Blueskyシェア＆閉じる） -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <a id="bsky-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#0285FF] hover:bg-[#006ce0] text-white font-bold py-3 px-5 rounded-xl shadow-md hover:shadow-lg transition text-sm">
+            <!-- Bluesky 蝶モチーフSVG -->
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 568 501" xmlns="http://www.w3.org/2000/svg">
+              <path d="M123.121 33.6637C188.241 82.5526 258.281 181.681 284 234.873C309.719 181.681 379.759 82.5526 444.879 33.6637C491.866 -1.61183 568 -28.9064 568 57.9464C568 75.2916 558.055 203.659 552.222 224.501C531.947 296.954 458.067 315.434 392.347 304.249C507.222 323.8 536.444 388.56 473.333 453.32C353.473 576.312 301.061 422.461 287.631 383.039C285.169 375.812 284.017 372.431 284 375.306C283.983 372.431 282.831 375.812 280.369 383.039C266.939 422.461 214.527 576.312 94.6667 453.32C31.5556 388.56 60.7778 323.8 175.653 304.249C109.933 315.434 36.0535 296.954 15.7778 224.501C9.94525 203.659 0 75.2916 0 57.9464C0 -28.9064 76.1345 -1.61183 123.121 33.6637Z"/>
+            </svg>
+            <span>Blueskyで感想をシェア</span>
+          </a>
+
+          <button id="modal-close-bottom" type="button" class="sm:w-28 py-3 px-4 rounded-xl bg-evergreen-800 hover:bg-evergreen-900 text-parchment-50 font-medium text-sm transition cursor-pointer">
+            閉じる
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 薫風塾 アドベントカレンダー 2026
+     * 25日分の厳選された「言葉の贈り物」＆「小さな問い」データ
+     */
+    const ADVENT_DATA = [
+      {
+        day: 1,
+        icon: "🕯️",
+        category: "師走の始まり",
+        title: "師走（しわす）",
+        reading: "十二月の異称",
+        description: "一年の締めくくりとなる十二月。「師（お坊さんや先生）も忙しく走り回る月」という説のほか、「年が果てる（年果つ：としはつ）」が変化したという説もあります。\n忙しない季節だからこそ、一呼吸おいて丁寧に日々を味わいたいですね。",
+        prompt: "この12月に「ひとつだけ達成したい小さな目標」を頭の中で思い描いてみましょう。"
+      },
+      {
+        day: 2,
+        icon: "❄️",
+        category: "文学の言葉",
+        title: "「冬来たりなば春遠からじ」",
+        reading: "パーシー・ビッシュ・シェリー『西風の賦』",
+        description: "If Winter comes, can Spring be far behind?\n厳しい冬の寒さがやってきたということは、温かい春もすぐそこまで近づいているということ。受験や日々の学びで壁にぶつかったとき、そっと背中を押してくれる名言です。",
+        prompt: "今あなたが頑張っていることは、どんな「春の芽」につながっていますか？"
+      },
+      {
+        day: 3,
+        icon: "🖋️",
+        category: "書・文字の美",
+        title: "永字八法（えいじはっぽう）",
+        reading: "書道の基本となる八つの筆使い",
+        description: "「永」という一文字には、点・横画・縦画・はね・払いなど、漢字を書く上で欠かせない8種類の筆法がすべて含まれています。\n基本を大切にすることは、どんな学びにも通じる王道です。",
+        prompt: "今日ノートやメモに書く文字のなかから、一文字だけ「とめ・はね・はらい」を意識して書いてみましょう。"
+      },
+      {
+        day: 4,
+        icon: "📖",
+        category: "古典の知恵",
+        title: "温故知新（おんこちしん）",
+        reading: "『論語』為政第二",
+        description: "「故（ふる）きを温（たず）ねて新しきを知れば、以て師と為るべし」。\n過去の歴史や先人の教えをじっくり学び直すことで、現代の新しい課題に対する知恵や発見が生まれるという意味です。",
+        prompt: "少し前に勉強したノートや本を1ページだけ見返して、新しい気づきを探してみましょう。"
+      },
+      {
+        day: 5,
+        icon: "🌲",
+        category: "冬の自然",
+        title: "常盤木（ときわぎ）",
+        reading: "冬でも緑の葉を絶やさない木",
+        description: "松や杉、もみの木のように、寒さの中でも鮮やかな緑を保つ木々を日本では「常盤木」と呼び、不変や生命力の象徴として尊んできました。\nクリスマスツリーにもみの木が飾られる理由とも響き合います。",
+        prompt: "帰り道や窓の外で、冬でも緑色の葉をつけている木を探してみましょう。"
+      },
+      {
+        day: 6,
+        icon: "✨",
+        category: "聖ニコラウスの日",
+        title: "「与えることは、受け取ることよりも幸いである」",
+        reading: "新約聖書・使徒言行録",
+        description: "12月6日はサンタクロースのモデルとなった聖ニコラウスの記念日。ヨーロッパではこの日に小さな贈り物を交換する習慣があります。\n見返りを求めない優しさは、巡り巡って自分の心も温めてくれます。",
+        prompt: "今日、家族や友人、あるいは自分自身に「小さな親切」をひとつ贈ってみましょう。"
+      },
+      {
+        day: 7,
+        icon: "🌨️",
+        category: "二十四節気",
+        title: "大雪（たいせつ）",
+        reading: "二十四節気のひとつ（12月7日頃）",
+        description: "山の峰々が雪に覆われ、平地にも冬将軍が到来する頃。凛とした冷たい空気のなか、朝霜が降りて景色が澄み渡ります。\n暖かい部屋で温かいお茶を飲みながら読書をするのにぴったりの季節です。",
+        prompt: "今日は温かい飲み物をゆっくり味わいながら、5分間だけ深呼吸してリラックスしましょう。"
+      },
+      {
+        day: 8,
+        icon: "📚",
+        category: "名作の言葉",
+        title: "「私は自分の心の中にクリスマスを敬い、一年中それを持ち続けよう」",
+        reading: "チャールズ・ディケンズ『クリスマス・キャロル』",
+        description: "頑固で冷淡だった老人スクルージが、過去・現在・未来の精霊と出会い、人の温かさと分かち合いの喜びに目覚めたときの誓いの言葉。\n特別な日だけでなく、日々の思いやりを大切にしたいですね。",
+        prompt: "今年「誰かにしてもらって嬉しかったこと」をひとつ思い出してみましょう。"
+      },
+      {
+        day: 9,
+        icon: "🌌",
+        category: "美しい日本語",
+        title: "星霜（せいそう）",
+        reading: "年月・歳月を表す雅語",
+        description: "星は一年に一度空を一周し、霜は毎年冬に降りることから、「星霜」は過ぎゆく年月のことを指します。\n「幾星霜を経て」のように使われ、時間の重みと美しさを感じさせる言葉です。",
+        prompt: "1年前の12月、自分がどんなことを考えていたか少しだけ振り返ってみましょう。"
+      },
+      {
+        day: 10,
+        icon: "🕊️",
+        category: "哲学の言葉",
+        title: "「世界は一冊の本である。旅をしない者は、その最初の1ページしか読んでいない」",
+        reading: "聖アウグスティヌス",
+        description: "実際に遠くへ旅をすることだけでなく、本を読んだり、新しい知識や外国語に触れたりすることもまた、未知の世界への素晴らしい旅になります。",
+        prompt: "まだ行ったことのない国や街の名前をひとつ思い浮かべ、その土地について少し調べてみましょう。"
+      },
+      {
+        day: 11,
+        icon: "🍵",
+        category: "禅の言葉",
+        title: "日日是好日（にちにちこれこうじつ）",
+        reading: "禅語",
+        description: "晴れの日も雨の日も、嬉しい日も少し落ち込む日も、その一日一日は二度と来ないかけがえのない「好い日」であるという教え。\n目の前の瞬間に心を込めることで、どんな日も味わい深いものになります。",
+        prompt: "今日一日の中で「ちょっと良かったな」と思える小さな出来事をひとつ見つけてみましょう。"
+      },
+      {
+        day: 12,
+        icon: "🖌️",
+        category: "漢字の日",
+        title: "漢字の成り立ち「楽」",
+        reading: "木の上に鈴や太鼓をつけた楽器の象形",
+        description: "12月12日は「いい字一字」で漢字の日。「楽」という字は、もともと神様を楽しませるために奏でる楽器の形から生まれました。\n音楽が心を和らげることから、「たのしい・らく」という意味が広がりました。",
+        prompt: "あなたにとって「今年の漢字」を一文字選ぶとしたら、どんな字になりますか？"
+      },
+      {
+        day: 13,
+        icon: "🕯️",
+        category: "光の祭典",
+        title: "聖ルチア祭（光の祭り）",
+        reading: "北欧の冬の伝統行事",
+        description: "一年で最も日が短くなる冬至の頃、スウェーデンなどの北欧では「光の聖女ルチア」を祝うお祭りが開かれます。\nキャンドルの灯りとサフランパンの香りで、長い冬の夜に希望の光を灯します。",
+        prompt: "夜は少し部屋の照明を落として、柔らかな明かりの中で静かに過ごしてみませんか？"
+      },
+      {
+        day: 14,
+        icon: "❄️",
+        category: "俳句の世界",
+        title: "「雪とけて村一ぱいの子どもかな」",
+        reading: "小林一茶",
+        description: "冬の寒さにじっと耐えていた村に雪解けが訪れ、外へ飛び出して元気に遊ぶ子どもたちで村中がいっぱいになった喜びを詠んだ一句。\n季節の移ろいと生命の躍動感が生き生きと伝わってきます。",
+        prompt: "冬の季語（雪・霜・焚火・星など）を使って、五・七・五の短い句をひとつ作ってみましょう。"
+      },
+      {
+        day: 15,
+        icon: "📝",
+        category: "学びの姿勢",
+        title: "「千里の道も一歩から」",
+        reading: "『老子』",
+        description: "どんなに壮大な目標や長い道のりも、まずは目の前の小さな一歩を踏み出すことから始まります。\n毎日10分の読書や、英単語3つ、漢字一文字の積み重ねが、やがて大きな力になります。",
+        prompt: "今日これから15分だけ集中して取り組むことをひとつ決めてみましょう。"
+      },
+      {
+        day: 16,
+        icon: "🎶",
+        category: "音楽の贈り物",
+        title: "きよしこの夜（Stille Nacht）",
+        reading: "1818年 オーストリア誕生の賛美歌",
+        description: "クリスマスイブに教会のオルガンが故障したため、神父の詩にギター伴奏で歌えるメロディを急遽つけて誕生した名曲。\nピンチから生まれた素朴な歌が、200年以上世界中で愛され続けています。",
+        prompt: "お気に入りの冬の音楽やクラシック曲を1曲聴いて、心を整えてみましょう。"
+      },
+      {
+        day: 17,
+        icon: "🌙",
+        category: "美しい日本語",
+        title: "静寂（せいじゃく）",
+        reading: "もの音ひとつせず静まりかえっていること",
+        description: "雪が音を吸収してしんしんと降る冬の夜のように、心が落ち着いて澄み渡る静けさ。\n情報があふれる現代だからこそ、意図的に「静寂の時間」を持つことで思考が深まります。",
+        prompt: "5分間だけスマホや画面から目を離し、窓の外の空気や静けさを感じてみましょう。"
+      },
+      {
+        day: 18,
+        icon: "✉️",
+        category: "言葉の力",
+        title: "「言葉は心の使い」",
+        reading: "日本のことわざ",
+        description: "私たちが発する言葉や書く文字は、その人の心の中にある思いや優しさを相手に届ける大切な使者です。\n丁寧な言葉を選ぶことは、相手を敬い、自分自身の品格も高めてくれます。",
+        prompt: "年賀状やメッセージカード、あるいは誰かへの「ありがとう」を丁寧な字で書いてみましょう。"
+      },
+      {
+        day: 19,
+        icon: "🔭",
+        category: "冬の星空",
+        title: "冬の大三角（ふゆのだいさんかく）",
+        reading: "シリウス・ベテルギウス・プロキオン",
+        description: "冬は空気が乾燥して澄んでいるため、一年で最も星が美しく輝く季節です。\nオリオン座のベテルギウス、おおいぬ座のシリウス、こいぬ座のプロキオンを結ぶ大きな三角形を夜空に探してみてください。",
+        prompt: "今夜、外に出る機会があれば少しだけ夜空を見上げて一番明るい星を探してみましょう。"
+      },
+      {
+        day: 20,
+        icon: "🍎",
+        category: "異文化の知識",
+        title: "Advent（アドベント）の意味",
+        reading: "ラテン語 Adventus（到来）より",
+        description: "「アドベント」はラテン語で「到来」を意味する言葉に由来します。\n19世紀のドイツで、子どもたちがクリスマスまでの日数を数えるために、ドアに毎日チョークで線を引いたり、絵をめくったりしたのがカレンダーの始まりです。",
+        prompt: "クリスマスまであと5日！ここまで開けた扉を振り返ってみましょう。"
+      },
+      {
+        day: 21,
+        icon: "🍊",
+        category: "季節の節目",
+        title: "一陽来復（いちようらいふく）",
+        reading: "冬至（12月22日頃）を表す言葉",
+        description: "一年で最も昼が短く夜が長い「冬至」を境に、太陽の力が再び強まり、悪いことが続いたあとに幸運へと向かっていくという意味の言葉です。\nゆず湯に入ったり、かぼちゃを食べたりする日本の知恵も素敵ですね。",
+        prompt: "寒さに負けないよう、今夜はいつもより少し早く布団に入って体を温めましょう。"
+      },
+      {
+        day: 22,
+        icon: "⛄",
+        category: "美しい日本語",
+        title: "雪月花（せつげっか）",
+        reading: "冬の雪・秋の月・春の花",
+        description: "四季折々の美しい自然の風物を代表する三つの言葉。白居易の詩「雪月花の時 最も君を憶ふ（美しい景色を見るとき、一番にあなたのことを思い出す）」に由来します。\n美しいものに感動する心をいつまでも持ち続けたいですね。",
+        prompt: "今年あなたが感動した「美しい景色」や「心に残った作品」をひとつ思い出してみましょう。"
+      },
+      {
+        day: 23,
+        icon: "🎁",
+        category: "文学の名言",
+        title: "「大切なものは、目に見えないんだよ」",
+        reading: "サン＝テグジュペリ『星の王子さま』",
+        description: "キツネが王子さまに教えた秘密の言葉。時間をかけて大切に育てた関係や、日々の地道な努力、相手を想う気持ちは目には見えませんが、確かにそこに存在します。",
+        prompt: "目には見えないけれど、今の自分を支えてくれているものに感謝してみましょう。"
+      },
+      {
+        day: 24,
+        icon: "🔔",
+        category: "クリスマスイブ",
+        title: "聖夜（せいや）",
+        reading: "クリスマス前日の夜",
+        description: "「イブ（Eve）」は「Evening（夜・晩）」の古語に由来し、かつての一日の区切りである日没から始まる「クリスマスの夜」そのものを指します。\n世界中が優しい祈りと温かな灯りに包まれる特別な夜です。",
+        prompt: "今日出会う人や家族に、いつもより少し笑顔で「メリークリスマス」と伝えてみましょう。"
+      },
+      {
+        day: 25,
+        icon: "🎄",
+        category: "メリークリスマス！",
+        title: "薫風（くんぷう）",
+        reading: "新緑の香りを含んで吹く爽やかな風",
+        description: "25日間すべての扉を開けてくださり、ありがとうございます！\n私たちの塾の名にもある「薫風」のように、学びを通じて皆さんの心にいつも心地よく爽やかな風が吹き続けますように。\n素敵なクリスマスをお過ごしください！",
+        prompt: "25日間のアドベント完走おめでとうございます！ぜひBlueskyで感想や今年の学びをシェアしてください✨"
+      }
+    ];
+
+    // ローカルストレージキー
+    const STORAGE_KEY_OPENED = 'kumpu_advent_2026_opened';
+    const STORAGE_KEY_SOUND = 'kumpu_advent_2026_sound';
+
+    // 状態管理
+    let openedDays = new Set();
+    let isPreviewMode = false;
+    let isSoundEnabled = true;
+    let audioCtx = null;
+
+    // 現在の日付取得（12月1日〜25日の判定）
+    function getUnlockedMaxDay() {
+      if (isPreviewMode) return 25;
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1-12
+      const date = now.getDate();
+
+      if (month === 12) {
+        return Math.min(date, 25);
+      } else if (month < 12) {
+        // 12月より前の場合は1日目のみ開放（またはテスト用）
+        return 0;
+      } else {
+        return 25;
+      }
+    }
+
+    // ローカルストレージ読み込み
+    function loadState() {
+      try {
+        const savedOpened = localStorage.getItem(STORAGE_KEY_OPENED);
+        if (savedOpened) {
+          openedDays = new Set(JSON.parse(savedOpened));
+        }
+        const savedSound = localStorage.getItem(STORAGE_KEY_SOUND);
+        if (savedSound !== null) {
+          isSoundEnabled = savedSound === 'true';
+        }
+      } catch (e) {
+        console.warn('LocalStorage read error:', e);
+      }
+    }
+
+    // ローカルストレージ保存
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_OPENED, JSON.stringify([...openedDays]));
+        localStorage.setItem(STORAGE_KEY_SOUND, String(isSoundEnabled));
+      } catch (e) {
+        console.warn('LocalStorage write error:', e);
+      }
+    }
+
+    // Web Audio API による優しいオルゴール風チャイム音
+    function playMusicBoxChime(isGrandFinale = false) {
+      if (!isSoundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        // きらきら星・オルゴール風の和音アルペジオ (C5, E5, G5, B5, C6)
+        const notes = isGrandFinale 
+          ? [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51] 
+          : [523.25, 659.25, 783.99, 1046.50];
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.09 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 1.1);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 1.15);
+        });
+      } catch (e) {
+        console.warn('Audio playback skipped:', e);
+      }
+    }
+
+    // キラキラエフェクト生成
+    function spawnSparkles(x, y) {
+      const symbols = ['✨', '❄️', '⭐', '🎄'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle text-lg sm:text-xl';
+        el.textContent = symbols[i % symbols.length];
+        const offsetX = (Math.random() - 0.5) * 90;
+        const offsetY = (Math.random() - 0.5) * 60;
+        el.style.left = `${x + offsetX}px`;
+        el.style.top = `${y + offsetY}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 850);
+      }
+    }
+
+    // トースト通知表示
+    let toastTimer = null;
+    function showToast(message, icon = '🔒') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    // カレンダーグリッド描画
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+      const maxUnlockedDay = getUnlockedMaxDay();
+
+      ADVENT_DATA.forEach((item) => {
+        const isUnlocked = item.day <= maxUnlockedDay;
+        const isOpened = openedDays.has(item.day);
+        const isDay25 = item.day === 25;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+
+        // 25日目は特別デザイン（スマホでは3列中の全幅、PCでは強調枠）
+        let baseClasses = 'door-card relative rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-between aspect-square sm:aspect-[4/3] border transition-all cursor-pointer select-none overflow-hidden shadow-lg ';
+        
+        if (isDay25) {
+          baseClasses += 'col-span-3 sm:col-span-2 sm:aspect-auto ';
+        }
+
+        if (!isUnlocked) {
+          // 未開放（ロック中）
+          baseClasses += 'locked-card bg-evergreen-900/60 border-evergreen-700/60 text-parchment-300/50 hover:bg-evergreen-900/80';
+        } else if (isOpened) {
+          // 開封済み（温かみのある羊皮紙カード）
+          baseClasses += isDay25
+            ? 'bg-gradient-to-br from-parchment-50 via-parchment-100 to-gold-300/40 border-2 border-gold-500 text-evergreen-950 shadow-gold-500/20'
+            : 'bg-parchment-50 border-gold-500/80 text-evergreen-950';
+        } else {
+          // 開封可能（まだ開けていないワクワク状態）
+          baseClasses += isDay25
+            ? 'bg-gradient-to-br from-crimson-700 via-crimson-800 to-evergreen-900 border-2 border-gold-400 text-parchment-50 shadow-gold-400/25 ring-2 ring-gold-400/40'
+            : 'bg-gradient-to-b from-evergreen-800 to-evergreen-900 border-gold-500/60 hover:border-gold-400 text-parchment-50 shadow-black/40';
+        }
+
+        card.className = baseClasses;
+
+        // カード内部HTML
+        if (!isUnlocked) {
+          card.innerHTML = `
+            <div class="w-full flex justify-between items-center text-[10px] sm:text-xs text-parchment-300/40">
+              <span>DEC</span>
+              <span>🔒</span>
+            </div>
+            <div class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">
+              ${item.day}
+            </div>
+            <div class="text-[10px] sm:text-xs text-parchment-300/50 tracking-wider">
+              お楽しみに
+            </div>
+          `;
+        } else if (isOpened) {
+          card.innerHTML = `
+            <div class="w-full flex justify-between items-start">
+              <span class="font-cinzel text-lg sm:text-xl font-bold text-evergreen-900">${item.day}</span>
+              <span class="hanko-stamp text-[10px] sm:text-xs px-1.5 py-0.5 rounded">済</span>
+            </div>
+            <div class="text-2xl sm:text-3xl my-0.5 transform transition-transform group-hover:scale-110">
+              ${item.icon}
+            </div>
+            <div class="font-mincho text-[11px] sm:text-xs font-bold text-evergreen-900 truncate w-full text-center">
+              ${item.title.replace(/[「」]/g, '')}
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="w-full flex justify-between items-center">
+              <span class="text-[10px] tracking-widest text-gold-300/80 uppercase">DEC</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+            </div>
+            <div class="font-cinzel text-3xl sm:text-4xl font-bold text-gold-300 drop-shadow">
+              ${item.day}
+            </div>
+            <div class="text-[10px] sm:text-xs font-medium text-parchment-100/90 bg-black/25 px-2.5 py-0.5 rounded-full border border-gold-400/30">
+              ${isDay25 ? '✨ 特別な贈り物 ✨' : '扉を開ける'}
+            </div>
+          `;
+        }
+
+        // クリックイベント
+        card.addEventListener('click', (e) => {
+          if (!isUnlocked) {
+            showToast(`12月${item.day}日の扉は、当日になるまでお楽しみです🎄`, '🔒');
+            return;
+          }
+
+          const isFirstTime = !openedDays.has(item.day);
+          if (isFirstTime) {
+            openedDays.add(item.day);
+            saveState();
+            playMusicBoxChime(isDay25);
+            spawnSparkles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+            renderCalendar();
+            updateProgress();
+          }
+          openGiftModal(item);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // 進捗カウンター更新
+    function updateProgress() {
+      document.getElementById('progress-text').textContent = `${openedDays.size} / 25`;
+    }
+
+    // モーダルを開く
+    function openGiftModal(item) {
+      const modal = document.getElementById('gift-modal');
+      document.getElementById('modal-day-label').textContent = `DECEMBER ${item.day}`;
+      document.getElementById('modal-category-badge').textContent = item.category;
+      document.getElementById('modal-icon').textContent = item.icon;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-reading').textContent = item.reading;
+      document.getElementById('modal-description').textContent = item.description;
+      document.getElementById('modal-prompt').textContent = item.prompt;
+
+      // Bluesky シェア用URL生成
+      const shareText = `🎄薫風塾アドベントカレンダー 12月${item.day}日の扉を開けました！\n今日の言葉：${item.title}\n\n#薫風塾 #アドベントカレンダー #クリスマス`;
+      const bskyUrl = `https://bsky.app/intent/compose?text=${encodeURIComponent(shareText)}`;
+      document.getElementById('bsky-share-btn').href = bskyUrl;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // モーダルを閉じる
+    function closeGiftModal() {
+      const modal = document.getElementById('gift-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // サウンドボタンUI更新
+    function updateSoundUI() {
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (isSoundEnabled) {
+        icon.textContent = '🔔';
+        label.textContent = '効果音: ON';
+      } else {
+        icon.textContent = '🔕';
+        label.textContent = '効果音: OFF';
+      }
+    }
+
+    // 今日の日付ラベル設定
+    function updateTodayLabel() {
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const date = now.getDate();
+      const labelEl = document.getElementById('today-date-label');
+      if (month === 12 && date <= 25) {
+        labelEl.textContent = `本日: 12月${date}日`;
+      } else {
+        labelEl.textContent = `本日: ${month}月${date}日`;
+      }
+    }
+
+    // 背景の雪アニメーション
+    function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 0.8,
+        speedY: Math.random() * 0.7 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.4,
+        opacity: Math.random() * 0.5 + 0.25
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        flakes.forEach((f) => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 251, 247, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX;
+
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // 初期化処理
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateSoundUI();
+      updateTodayLabel();
+      updateProgress();
+      renderCalendar();
+      initSnowfall();
+
+      // サウンド切替
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        isSoundEnabled = !isSoundEnabled;
+        saveState();
+        updateSoundUI();
+        if (isSoundEnabled) playMusicBoxChime(false);
+      });
+
+      // プレビューモード切替
+      const previewToggle = document.getElementById('preview-toggle');
+      previewToggle.addEventListener('change', (e) => {
+        isPreviewMode = e.target.checked;
+        renderCalendar();
+        showToast(
+          isPreviewMode ? 'プレビューモード：すべての扉を開放しました' : '通常モード：日付に合わせて扉が開放されます',
+          isPreviewMode ? '🔓' : '📅'
+        );
+      });
+
+      // モーダル閉じる系イベント
+      document.getElementById('modal-close-top').addEventListener('click', closeGiftModal);
+      document.getElementById('modal-close-bottom').addEventListener('click', closeGiftModal);
+      document.getElementById('gift-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'gift-modal') closeGiftModal();
+      });
+
+      // リセット確認モーダル
+      const confirmModal = document.getElementById('confirm-modal');
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      });
+      document.getElementById('confirm-cancel').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-ok').addEventListener('click', () => {
+        openedDays.clear();
+        saveState();
+        renderCalendar();
+        updateProgress();
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        showToast('開封履歴をリセットしました', '✨');
+      });
+    });
+  </script>
+</body>
+</html>
